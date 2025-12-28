@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin {
+      max-width: 800px;
+      margin: 80px auto;
+    }
+    .admin input, .admin textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 16px;
+    }
+    .admin button {
+      padding: 12px 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<section class="admin" id="admin-panel" style="display:none;">
+  <h1>Write Blog</h1>
+  <input id="blog-title" placeholder="Blog title">
+  <textarea id="blog-content" rows="8" placeholder="Write your blog..."></textarea>
+  <button onclick="saveBlog()">Publish</button>
+</section>
+
+
+<script src="js/script.js"></script>
+<script>
+  const PASSWORD = "rajeevadmin2004"; 
+
+  const entered = prompt("Enter admin password:");
+
+  if (entered === PASSWORD) {
+    document.getElementById("admin-panel").style.display = "block";
+  } else {
+    alert("Access denied ❌");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

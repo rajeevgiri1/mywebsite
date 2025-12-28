@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Post | Rajeev</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="blog.html">← Back to Blog</a>
+  <button id="theme-toggle">🌙</button>
+</nav>
+
+<section class="container">
+  <h1 id="post-title"></h1>
+  <p class="date" id="post-date"></p>
+  <div id="post-content"></div>
+</section>
+
+
+<footer>
+  <p>Thanks for reading</p>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+
+  const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+  const blog = blogs.find(b => b.id == id);
+
+  if (blog) {
+    document.getElementById("post-title").innerText = blog.title;
+    document.getElementById("post-date").innerText = blog.date;
+    document.getElementById("post-content").innerText = blog.content;
+  }
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog | Rajeev</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>My Blogs</h1>
+</header>
+
+<nav class="blog-nav">
+  <div class="nav-left">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="blog.html">Blog</a>
+  </div>
+
+  <div class="nav-right">
+    <a href="admin.html" class="admin-btn">✍️ Write</a>
+    <button id="theme-toggle">🌙</button>
+  </div>
+</nav>
+
+
+
+<section class="container" id="blog-list"></section>
+
+<script src="js/script.js"></script>
+<script>
+  const container = document.getElementById("blog-list");
+  const blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+
+  container.innerHTML = blogs.map(blog => `
+    <div class="blog-card">
+      <h3>${blog.title}</h3>
+      <p>${blog.content.substring(0, 100)}...</p>
+      <a href="post.html?id=${blog.id}">Read More</a>
+    </div>
+  `).join("");
+</script>
+
+
+
+
+<section class="container animate" >
+  <div class="blog-card animate"> 
+  </div>
+</section>
+
+<footer>
+  <p>Writing my journey</p>
+
+</footer>
+
+<script src="js/script.js"></script>
+
+
+
+</body>
+</html> 
